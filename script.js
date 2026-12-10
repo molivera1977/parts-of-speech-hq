@@ -1115,6 +1115,11 @@ const app = {
     });
     select.querySelectorAll('.score-btn').forEach(el => { el.style.display = 'none'; });
     applyLocks(this.studentName);
+    // A guest sees the whole list open right away: every part and stage, none locked
+    // (Marcos 12/10: "so all sites similar to these with menus, will they all start for guests on the menu?" → "do now")
+    const note = document.querySelector('#redo-list .ip-menu-note');
+    if (note) note.textContent = 'Guests: every part and stage is open. Tap any stage to start.';
+    this.toggleRedo(true);
     this.checkResume();
   },
 
@@ -2797,7 +2802,7 @@ const app = {
 
   tryAgain() {
     stopConfetti();
-    this.toggleRedo(false);   // back to the path, list folded away
+    this.toggleRedo(SHARE_MODE);   // back to the path, list folded away (a guest's list stays open)
     this.timerSeconds = 0;
     this.show('start-screen');
     document.getElementById('welcome-panel').classList.add('hidden');
