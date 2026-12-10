@@ -1257,3 +1257,12 @@ body.teach-on { padding-bottom: 64px; }
 @media (prefers-reduced-motion: reduce) {
   .speak-btn.lc-pulse { animation: none; box-shadow: 0 0 0 4px rgba(142, 68, 173, 0.45); }
 }
+
+/* A guest's menu is ONLY the full list (Marcos 12/10: "just have the second photo for guests"): no step line,
+   no Continue, no path, no fold button. script.js _shareSignIn() adds .guest-list-only; !important so a redraw can't bring them back. */
+#section-select.guest-list-only .step-card > .step-label,
+#section-select.guest-list-only #loading-work-note,
+#section-select.guest-list-only #continue-btn,
+#section-select.guest-list-only #all-done-note,
+#section-select.guest-list-only #ip-path,
+#section-select.guest-list-only .ip-redo-row { display: none !important; }
